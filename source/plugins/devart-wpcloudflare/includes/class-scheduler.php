@@ -31,15 +31,15 @@ final class Scheduler
     {
         $schedules['devart_cf_15min'] = [
             'interval' => 15 * MINUTE_IN_SECONDS,
-            'display'  => __('Every 15 minutes (DevArt Cloudflare)', 'devart-wpcloudflare'),
+            'display'  => __('Every 15 minutes (DevArt Cache Purge for Cloudflare)', 'devart-wpcloudflare'),
         ];
         $schedules['devart_cf_30min'] = [
             'interval' => 30 * MINUTE_IN_SECONDS,
-            'display'  => __('Every 30 minutes (DevArt Cloudflare)', 'devart-wpcloudflare'),
+            'display'  => __('Every 30 minutes (DevArt Cache Purge for Cloudflare)', 'devart-wpcloudflare'),
         ];
         $schedules['devart_cf_2hours'] = [
             'interval' => 2 * HOUR_IN_SECONDS,
-            'display'  => __('Every 2 hours (DevArt Cloudflare)', 'devart-wpcloudflare'),
+            'display'  => __('Every 2 hours (DevArt Cache Purge for Cloudflare)', 'devart-wpcloudflare'),
         ];
 
         return $schedules;

@@ -1,4 +1,4 @@
-# VPS getting started (WordPress + DevArt Cloudflare)
+# VPS getting started (WordPress + DevArt Cache Purge for Cloudflare)
 
 For operators who have not used WordPress day-to-day recently. Follow in order.
 Do not put API tokens or passwords in git or chat.
@@ -15,7 +15,7 @@ Related: `docs/vps-demo-content.md` (demo posts after the plugin works).
 3. **A Cloudflare API token** with **Zone → Cache Purge** for that zone only  
    (and the **Zone ID** from the Cloudflare dashboard Overview).
 4. The public package:  
-   https://github.com/devartgr/wordpress-devart-wpcloudflare/releases/tag/v1.0.0  
+   https://github.com/devartgr/devart-wp-cache-purge/releases/tag/v1.0.0  
    File: `pkg_devart_wpcloudflare_v1.0.0.zip`
 
 If WordPress is not installed yet, install WordPress first (panel installer,
@@ -53,7 +53,7 @@ inside.)
 2. Go to **Plugins → Add New Plugin → Upload Plugin**
 3. Choose **`devart-wpcloudflare.zip`** (the inner file)
 4. Click **Install Now**, then **Activate**
-5. Confirm under **Plugins** that **DevArt WordPress Cloudflare** is Active
+5. Confirm under **Plugins** that **DevArt Cache Purge for Cloudflare** is Active
    and version **1.0.0**
 
 ### Alternative: WP-CLI on the server
@@ -96,7 +96,7 @@ If this constant is set, the plugin uses it and does not store the token in the 
 
 ## Step C — Plugin settings
 
-1. Admin menu: **Settings → DevArt Cloudflare**
+1. Admin menu: **Settings → DevArt Cache Purge for Cloudflare**
 2. Paste **Zone ID**
 3. Paste **API Token** (unless you used `DEVART_CF_API_TOKEN`)
 4. Enable **Auto purge on save** (for content tests)
@@ -153,7 +153,7 @@ wp cron event list --path=/path/to/wordpress
 
 ## Step F — Scheduled purge (optional but good for demos)
 
-**Settings → DevArt Cloudflare**:
+**Settings → DevArt Cache Purge for Cloudflare**:
 
 - Enable scheduled purge
 - Mode: **URL list** (prefer this over “Everything” on news sites)
@@ -174,8 +174,8 @@ https://YOUR-DOMAIN/category/demo-news/
 
 1. Open `https://YOUR-DOMAIN/` — page loads, no “critical error”
 2. Open `https://YOUR-DOMAIN/wp-admin/` — admin loads
-3. **Settings → DevArt Cloudflare** — Status panel visible
-4. **Tools → Site Health → Status** — DevArt Cloudflare test present
+3. **Settings → DevArt Cache Purge for Cloudflare** — Status panel visible
+4. **Tools → Site Health → Status** — DevArt Cache Purge for Cloudflare test present
 5. Optional CLI:
 
 ```shell
@@ -235,7 +235,7 @@ ZIP (or WP-CLI) from GitHub Releases.
 | Order | What | Where |
 |------|------|--------|
 | 1 | Inner `devart-wpcloudflare.zip` | WordPress **Plugins → Upload Plugin** |
-| 2 | Zone ID + API token | **Settings → DevArt Cloudflare** (or token in `wp-config.php`) |
+| 2 | Zone ID + API token | **Settings → DevArt Cache Purge for Cloudflare** (or token in `wp-config.php`) |
 | 3 | Cache Bypass rules | Cloudflare dashboard |
 | 4 | `DISABLE_WP_CRON` + system cron | `wp-config.php` + server crontab |
 | 5 | Demo posts | WP-CLI / admin, see `docs/vps-demo-content.md` |

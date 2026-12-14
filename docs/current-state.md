@@ -1,10 +1,10 @@
-# DevArt WordPress Cloudflare — Current State
+# DevArt Cache Purge for Cloudflare — Current State
 
 ## Development Source
 
 Current package version:
 
-`1.0.0`
+`1.0.1`
 
 Package:
 
@@ -16,7 +16,7 @@ Plugins:
 
 ## Implemented Features
 
-- Settings screen under Settings → DevArt Cloudflare
+- Settings screen under Settings → DevArt Cache Purge for Cloudflare
 - Cloudflare API token: sodium-encrypted at rest, or `DEVART_CF_API_TOKEN` in wp-config
 - Remove stored token; warning when salts make a stored token unreadable
 - Zone ID (32 hex, invalid input keeps previous value) + Test connection (homepage purge)

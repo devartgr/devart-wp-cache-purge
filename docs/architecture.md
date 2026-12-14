@@ -1,4 +1,4 @@
-# DevArt WordPress Cloudflare — Architecture
+# DevArt Cache Purge for Cloudflare — Architecture
 
 ## Repository Layout
 
@@ -22,7 +22,7 @@ creation date, platform minimums, and member inventory.
 
 The build script derives the outer package filename from `package_id`:
 
-`pkg_devart_wpcloudflare_v1.0.0.zip`
+`pkg_devart_wpcloudflare_v1.0.1.zip`
 
 Each member is packaged as an inner WordPress plugin ZIP that can be installed
 via Plugins → Add New → Upload Plugin or WP-CLI.
@@ -62,7 +62,7 @@ Runtime layers:
    `stats()` reports `ok: false` on read failure (not treated as empty); the worker
    is still scheduled conservatively. If the table cannot be created, auto-purge
    falls back to one-shot send.
-9. **Admin UI** — Settings → DevArt Cloudflare (`manage_options`), status /
+9. **Admin UI** — Settings → DevArt Cache Purge for Cloudflare (`manage_options`), status /
    settings / manual purge panels, conflict notice, `admin-post` handlers.
    Scheduler resync runs explicitly after `Options::save()`.
 10. **Auto purge** — content hooks only record post IDs / old URLs; one

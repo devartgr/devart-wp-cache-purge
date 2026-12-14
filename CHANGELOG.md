@@ -20,11 +20,17 @@
 Product change history for bootstrapped repositories begins below this template
 section.
 
+## 1.0.1 — 2026-12-14
+
+- Renamed to DevArt Cache Purge for Cloudflare; no functional changes.
+- Plugin URI / repository: https://github.com/devartgr/devart-wp-cache-purge
+- Technical identifiers unchanged; 1.0.0 installs upgrade in place.
+
 ## 1.0.0 — 2026-10-23
 
 First public release (Kostas Stathopoulos - DevArt).
 
-- Cloudflare cache purge for WordPress 7+ / PHP 8.3+: Settings → DevArt Cloudflare.
+- Cloudflare cache purge for WordPress 7+ / PHP 8.3+: Settings → DevArt Cache Purge for Cloudflare.
 - API token encrypted at rest (sodium `enc:v2:`) or `DEVART_CF_API_TOKEN` in wp-config;
   Zone ID validation; optional remove-token; Test connection (homepage purge).
 - Manual purge: everything (confirmed) and single URL; same-site host filtering

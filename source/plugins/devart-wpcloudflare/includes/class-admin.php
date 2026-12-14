@@ -51,8 +51,8 @@ final class Admin
     public static function register_menu(): void
     {
         add_options_page(
-            __('DevArt Cloudflare', 'devart-wpcloudflare'),
-            __('DevArt Cloudflare', 'devart-wpcloudflare'),
+            __('DevArt Cache Purge for Cloudflare', 'devart-wpcloudflare'),
+            __('DevArt Cache Purge for Cloudflare', 'devart-wpcloudflare'),
             'manage_options',
             self::PAGE_SLUG,
             [self::class, 'render_page']
@@ -312,7 +312,7 @@ final class Admin
         $retry_attempts = $pending['attempts'];
         ?>
         <div class="wrap devart-wpcloudflare-wrap">
-            <h1><?php echo esc_html__('DevArt WordPress Cloudflare', 'devart-wpcloudflare'); ?></h1>
+            <h1><?php echo esc_html__('DevArt Cache Purge for Cloudflare', 'devart-wpcloudflare'); ?></h1>
             <p class="description">
                 <?php echo esc_html__('Configure Cloudflare credentials and purge cache manually, on content change, or on a schedule.', 'devart-wpcloudflare'); ?>
             </p>

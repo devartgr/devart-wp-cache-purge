@@ -28,7 +28,7 @@ final class Site_Health
     public static function register_tests(array $tests): array
     {
         $tests['direct']['devart_wpcloudflare_queue'] = [
-            'label' => __('DevArt Cloudflare purge queue', 'devart-wpcloudflare'),
+            'label' => __('DevArt Cache Purge for Cloudflare queue', 'devart-wpcloudflare'),
             'test'  => [self::class, 'test_queue'],
         ];
 
@@ -41,10 +41,10 @@ final class Site_Health
     public static function test_queue(): array
     {
         $result = [
-            'label'       => __('DevArt Cloudflare purge queue is healthy', 'devart-wpcloudflare'),
+            'label'       => __('DevArt Cache Purge for Cloudflare queue is healthy', 'devart-wpcloudflare'),
             'status'      => 'good',
             'badge'       => [
-                'label' => __('DevArt Cloudflare', 'devart-wpcloudflare'),
+                'label' => __('DevArt Cache Purge for Cloudflare', 'devart-wpcloudflare'),
                 'color' => 'blue',
             ],
             'description' => '<p>' . esc_html__('Credentials and the durable purge queue look ready.', 'devart-wpcloudflare') . '</p>',
@@ -54,8 +54,8 @@ final class Site_Health
 
         if (!Options::has_credentials()) {
             $result['status'] = 'recommended';
-            $result['label'] = __('DevArt Cloudflare is not fully configured', 'devart-wpcloudflare');
-            $result['description'] = '<p>' . esc_html__('Add a Zone ID and API token (or DEVART_CF_API_TOKEN) under Settings → DevArt Cloudflare.', 'devart-wpcloudflare') . '</p>';
+            $result['label'] = __('DevArt Cache Purge for Cloudflare is not fully configured', 'devart-wpcloudflare');
+            $result['description'] = '<p>' . esc_html__('Add a Zone ID and API token (or DEVART_CF_API_TOKEN) under Settings → DevArt Cache Purge for Cloudflare.', 'devart-wpcloudflare') . '</p>';
             $result['actions'] = self::settings_action();
 
             return $result;
@@ -64,7 +64,7 @@ final class Site_Health
         if (!Purge_Queue::is_available()) {
             $result['status'] = 'critical';
             $result['badge']['color'] = 'red';
-            $result['label'] = __('DevArt Cloudflare queue table is unavailable', 'devart-wpcloudflare');
+            $result['label'] = __('DevArt Cache Purge for Cloudflare queue table is unavailable', 'devart-wpcloudflare');
             $result['description'] = '<p>' . esc_html__('The durable queue table could not be created. Auto-purge falls back to one-shot sends without retry.', 'devart-wpcloudflare') . '</p>';
             $result['actions'] = self::settings_action();
 
@@ -79,7 +79,7 @@ final class Site_Health
         if ($has_active || $has_dropped) {
             $result['status'] = 'critical';
             $result['badge']['color'] = 'red';
-            $result['label'] = __('DevArt Cloudflare has unresolved purge failures', 'devart-wpcloudflare');
+            $result['label'] = __('DevArt Cache Purge for Cloudflare has unresolved purge failures', 'devart-wpcloudflare');
             $parts = [];
 
             if ($has_active) {
@@ -107,7 +107,7 @@ final class Site_Health
         if (!$health['readable']) {
             $result['status'] = 'recommended';
             $result['badge']['color'] = 'orange';
-            $result['label'] = __('DevArt Cloudflare could not read the purge queue', 'devart-wpcloudflare');
+            $result['label'] = __('DevArt Cache Purge for Cloudflare could not read the purge queue', 'devart-wpcloudflare');
             $result['description'] = '<p>' . esc_html__(
                 'The queue table is present but its status could not be read. A retry worker is still scheduled conservatively when possible. Check the database connection and table health.',
                 'devart-wpcloudflare'
@@ -122,7 +122,7 @@ final class Site_Health
         if ($stall !== null) {
             $result['status'] = 'recommended';
             $result['badge']['color'] = 'orange';
-            $result['label'] = __('DevArt Cloudflare queue may be stalled', 'devart-wpcloudflare');
+            $result['label'] = __('DevArt Cache Purge for Cloudflare queue may be stalled', 'devart-wpcloudflare');
             $result['description'] = '<p>' . esc_html($stall) . '</p>';
             $result['actions'] = self::settings_action();
 
@@ -144,7 +144,7 @@ final class Site_Health
         $dropped = Purge_Queue::get_dropped();
 
         $info['devart-wpcloudflare'] = [
-            'label'       => __('DevArt WordPress Cloudflare', 'devart-wpcloudflare'),
+            'label'       => __('DevArt Cache Purge for Cloudflare', 'devart-wpcloudflare'),
             'description' => __('Operational status only. API tokens and Zone secrets are never included.', 'devart-wpcloudflare'),
             'fields'      => [
                 'version' => [
@@ -257,7 +257,7 @@ final class Site_Health
         return sprintf(
             '<p><a href="%s">%s</a></p>',
             esc_url($url),
-            esc_html__('Open DevArt Cloudflare settings', 'devart-wpcloudflare')
+            esc_html__('Open DevArt Cache Purge for Cloudflare settings', 'devart-wpcloudflare')
         );
     }
 }

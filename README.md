@@ -1,19 +1,22 @@
-# DevArt WordPress Cloudflare
+# DevArt Cache Purge for Cloudflare
 
-Professional Cloudflare cache purge package for WordPress 7+, designed for news
-sites, editorial publishers, and high-traffic WordPress installs behind
-Cloudflare full-page cache.
+DevArt Cache Purge for Cloudflare is a WordPress plugin for Cloudflare cache
+purge: credentials settings, manual purge (everything or URL), automatic purge
+on content change, and WP-Cron scheduled purge (URL list or everything).
+
+Designed for news sites, editorial publishers, and high-traffic WordPress
+installs behind Cloudflare full-page cache.
 
 ![WordPress](https://img.shields.io/badge/WordPress-7%2B-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.0.0-orange)
-![License](https://img.shields.io/badge/License-GPLv3-red)
+![Release](https://img.shields.io/badge/Version-1.0.1-orange)
+![License](https://img.shields.io/badge/License-GPL--3.0--or--later-red)
 
 ---
 
 ## Overview
 
-DevArt WordPress Cloudflare is a modern WordPress-native plugin that purges
+DevArt Cache Purge for Cloudflare is a modern WordPress plugin that purges
 Cloudflare cache when content changes, on a schedule, or on demand from the
 administrator.
 
@@ -21,7 +24,7 @@ It is built for environments where editors must not wait on Cloudflare API
 latency, where retries must survive failed requests, and where WP-Cron behind
 Cloudflare needs clear operational guidance.
 
-DevArt WordPress Cloudflare supports:
+DevArt Cache Purge for Cloudflare supports:
 
 - Encrypted API token storage (sodium) or `DEVART_CF_API_TOKEN` in `wp-config.php`
 - Manual purge (everything or single URL) with capability and nonce checks
@@ -38,15 +41,17 @@ member is `devart-wpcloudflare`.
 
 ---
 
-## Version 1.0.0
+## Version 1.0.1
 
-DevArt WordPress Cloudflare 1.0.0 is the first public stable release for
-WordPress 7+ (PHP 8.3+).
+DevArt Cache Purge for Cloudflare 1.0.1 renames the product for trademark
+clarity. There are no functional changes from 1.0.0. Technical identifiers
+(plugin folder, options, queue table, cron hooks) are unchanged so 1.0.0
+installs upgrade in place.
 
-### Version 1.0.0 Highlights
+### Version 1.0.0 Highlights (unchanged behaviour)
 
-- Settings → DevArt Cloudflare: Zone ID, token (encrypted or wp-config), auto-purge,
-  extra URLs, scheduled purge
+- Settings → DevArt Cache Purge for Cloudflare: Zone ID, token (encrypted or
+  wp-config), auto-purge, extra URLs, scheduled purge
 - Durable queue table `{prefix}devart_cf_queue` with atomic claims and Retry-After
 - Dropped URL recovery (“Retry dropped URLs”) with a fresh attempt cycle
 - Site Health flags stalled / overdue workers and unreadable queue status
@@ -141,7 +146,7 @@ Not supported:
 
 1. Download the latest package:
 
-   `pkg_devart_wpcloudflare_v1.0.0.zip`
+   `pkg_devart_wpcloudflare_v1.0.1.zip`
 
 2. Extract the outer package and upload the inner plugin ZIP
    `devart-wpcloudflare.zip` via:
@@ -156,7 +161,7 @@ Not supported:
 
 3. Open:
 
-   `Settings → DevArt Cloudflare`
+   `Settings → DevArt Cache Purge for Cloudflare`
 
 4. Enter Zone ID and API token (or define `DEVART_CF_API_TOKEN` in `wp-config.php`).
 
@@ -169,15 +174,14 @@ Not supported:
 
 ## Updating
 
-WordPress does not use a Joomla-style `update.xml` for this package yet. Install
-updates by uploading the new plugin ZIP over the existing plugin (or WP-CLI
-`plugin install --force`).
+Install updates by uploading the new plugin ZIP over the existing plugin (or
+WP-CLI `plugin install --force`).
 
 Before updating a production website:
 
 - Create a complete backup
 - Test on staging when possible
-- Confirm Settings → DevArt Cloudflare and Site Health after update
+- Confirm Settings → DevArt Cache Purge for Cloudflare and Site Health after update
 - Confirm queue table and encrypted token still work (no deactivate required for
   normal updates)
 
@@ -187,19 +191,19 @@ Before updating a production website:
 
 Latest release:
 
-`pkg_devart_wpcloudflare_v1.0.0.zip`
+`pkg_devart_wpcloudflare_v1.0.1.zip`
 
 GitHub releases:
 
-https://github.com/devartgr/wordpress-devart-wpcloudflare/releases
+https://github.com/devartgr/devart-wp-cache-purge/releases
 
 Direct download:
 
-https://github.com/devartgr/wordpress-devart-wpcloudflare/releases/download/v1.0.0/pkg_devart_wpcloudflare_v1.0.0.zip
+https://github.com/devartgr/devart-wp-cache-purge/releases/download/v1.0.1/pkg_devart_wpcloudflare_v1.0.1.zip
 
 SHA-256:
 
-`e134ab2111016457e55e4ce29507ff5cede3387ce7bb50a30ebfbcbbf8fd85c6`
+`a619f182ecd9b8a6806770a35577a7eac30884e52667fcf9f7ce4f6e6113480d`
 
 ---
 
@@ -233,7 +237,7 @@ wp devart-cf retry-dropped
 - `docs/` — architecture and user guides
 - `CHANGELOG.md` — public product history
 
-Installable packages are published under [GitHub Releases](https://github.com/devartgr/wordpress-devart-wpcloudflare/releases).
+Installable packages are published under [GitHub Releases](https://github.com/devartgr/devart-wp-cache-purge/releases).
 
 ---
 
@@ -261,7 +265,7 @@ Installable packages are published under [GitHub Releases](https://github.com/de
 
 Project repository:
 
-https://github.com/devartgr/wordpress-devart-wpcloudflare
+https://github.com/devartgr/devart-wp-cache-purge
 
 Before reporting an issue, include:
 
@@ -283,7 +287,7 @@ Do not include passwords, API tokens, or other secrets.
 
 GitHub: https://github.com/devartgr?tab=repositories
 
-Repository: https://github.com/devartgr/wordpress-devart-wpcloudflare
+Repository: https://github.com/devartgr/devart-wp-cache-purge
 
 ---
 
@@ -300,6 +304,10 @@ staging environment and maintain proper backups before production use.
 
 ## License
 
-GNU General Public License version 3 or later.
+GNU General Public License version 3 or later (GPL-3.0-or-later).
 
 See the included license information in the plugin header for details.
+
+DevArt is not affiliated with or endorsed by the WordPress Foundation or Cloudflare, Inc.
+WordPress is a registered trademark of the WordPress Foundation. Cloudflare is a trademark of
+Cloudflare, Inc.

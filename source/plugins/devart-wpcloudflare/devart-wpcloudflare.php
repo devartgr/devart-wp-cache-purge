@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       DevArt WordPress Cloudflare
- * Plugin URI:        https://github.com/devartgr?tab=repositories
+ * Plugin Name:       DevArt Cache Purge for Cloudflare
+ * Plugin URI:        https://github.com/devartgr/devart-wp-cache-purge
  * Description:       Cloudflare cache purge for WordPress: settings, manual purge, auto purge on content change, and scheduled purge.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 7.0.0
  * Requires PHP:      8.3.0
  * Author:            Kostas Stathopoulos - DevArt
@@ -21,7 +21,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DEVART_WPCLOUDFLARE_VERSION', '1.0.0');
+define('DEVART_WPCLOUDFLARE_VERSION', '1.0.1');
 define('DEVART_WPCLOUDFLARE_FILE', __FILE__);
 define('DEVART_WPCLOUDFLARE_PATH', plugin_dir_path(__FILE__));
 define('DEVART_WPCLOUDFLARE_URL', plugin_dir_url(__FILE__));

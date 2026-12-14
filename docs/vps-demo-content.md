@@ -162,7 +162,7 @@ wp user create demoreporter demoreporter@example.com --role=author --user_pass='
 
 ## 3. Scheduled URL list (settings UI or options)
 
-In **Settings → DevArt Cloudflare**, schedule mode = URL list, e.g.:
+In **Settings → DevArt Cache Purge for Cloudflare**, schedule mode = URL list, e.g.:
 
 ```text
 https://YOUR-DOMAIN/
@@ -193,7 +193,7 @@ Record Status / Cloudflare before and after each step when useful.
 | 8 | Publish 3 posts quickly | Shutdown batching; Status counters increase |
 | 9 | Temporary bad token → save a post → restore token | Pending retries; after give-up: Dropped URLs; Retry dropped works with fresh attempts |
 | 10 | Wait for scheduled purge (or `wp cron event run --due-now`) | Scheduled URLs purged; next-run still sane |
-| 11 | Site Health → DevArt Cloudflare | `good` when idle; `recommended`/`critical` only when expected |
+| 11 | Site Health → DevArt Cache Purge for Cloudflare | `good` when idle; `recommended`/`critical` only when expected |
 | 12 | CLI | `wp devart-cf status` shows queue/credentials without secrets |
 
 Useful commands:

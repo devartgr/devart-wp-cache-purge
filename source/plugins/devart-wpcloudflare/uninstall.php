@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for DevArt WordPress Cloudflare.
+ * Uninstall cleanup for DevArt Cache Purge for Cloudflare.
  *
  * @package DevArt\WpCloudflare
  */

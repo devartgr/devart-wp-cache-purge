@@ -19,7 +19,7 @@ below are placeholders — replace them with your own environment.
 ## Install the plugin
 
 1. Download the latest outer package from
-   [GitHub Releases](https://github.com/devartgr/wordpress-devart-wpcloudflare/releases).
+   [GitHub Releases](https://github.com/devartgr/devart-wp-cache-purge/releases).
 2. Extract it and install the inner `devart-wpcloudflare.zip`:
 
 ```shell
